@@ -1,0 +1,7 @@
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+pyarrow==26.0.1
+pydantic==2.14.4
+# 测试用
+pytest==9.2.0
+httpx==0.29.0

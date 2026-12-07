@@ -1,0 +1,38 @@
+{
+  "version": "v2",
+  "parent_version": "v1",
+  "corrections": [
+    {
+      "kind": "correction",
+      "alarm_id": "AL-2002",
+      "new_idc": "GZ-C",
+      "old_idc": "SH-B",
+      "event_seq": 2,
+      "event_time": "2026-12-01T11:00:00+00:00"
+    },
+    {
+      "kind": "correction",
+      "alarm_id": "AL-1004",
+      "new_idc": "SH-B",
+      "old_idc": "BJ-A",
+      "event_seq": 2,
+      "event_time": "2026-12-01T11:01:00+00:00"
+    },
+    {
+      "kind": "correction",
+      "alarm_id": "AL-1004",
+      "new_idc": "GZ-C",
+      "old_idc": "SH-B",
+      "event_seq": 3,
+      "event_time": "2026-12-01T11:02:00+00:00"
+    }
+  ],
+  "withdrawals": [
+    {
+      "kind": "withdrawal",
+      "alarm_id": "AL-1001",
+      "event_seq": 2,
+      "event_time": "2026-12-01T11:03:00+00:00"
+    }
+  ]
+}
