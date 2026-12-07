@@ -1,7 +1,6 @@
 """测试夹具：在 tmp_path 下构建 3 机房行组底表 + v1。"""
 from __future__ import annotations
 
-import os
 from datetime import datetime, timedelta, timezone
 
 import pytest

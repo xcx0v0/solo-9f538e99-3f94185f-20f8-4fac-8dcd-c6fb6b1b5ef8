@@ -9,6 +9,10 @@ services:
       # 慢读开关也可用管理接口在运行期切换：POST /admin/slow-read
       SLOW_READ_ENABLED: "false"
       SLOW_READ_SECONDS: "1.5"
+      # 停机迁移卷后：填入源卷备份记录的底表 SHA-256，启动即自动核验；
+      # 也可留空，改用卷内 /data/store/base/alarms.parquet.sha256
+      # 或 POST /admin/migration/verify 提供摘要
+      BASE_EXPECTED_SHA256: ""
     volumes:
       - alert-store:/data/store
     healthcheck:

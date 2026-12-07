@@ -83,6 +83,8 @@ class VersionSummary(BaseModel):
     version: str
     parent_version: Optional[str]
     base_fingerprint: str
+    # 新格式清单带底表 SHA-256；迁移前生成的旧版清单该字段为 None
+    base_sha256: Optional[str] = None
     corrections: int
     withdrawals: int
     created_at: datetime
@@ -106,3 +108,21 @@ class ActiveVersionResponse(BaseModel):
 class SlowReadResponse(BaseModel):
     slow_read_enabled: bool
     slow_read_seconds: float
+
+
+# ---------- 卷迁移核验 ----------
+
+class VerifyRequest(BaseModel):
+    # 源卷备份时记录的底表 SHA-256；也接受 “<hash>  文件名” 的 sha256sum 风格文本
+    expected_sha256: str = Field(min_length=1, description="源卷备份记录的底表 SHA-256（十六进制）")
+
+
+class MigrationStatusResponse(BaseModel):
+    # normal / pending / verified / failed
+    state: str
+    expected_sha256: Optional[str]
+    actual_sha256: Optional[str]
+    reason: Optional[str]
+    verified_at: Optional[datetime] = None
+    checked_at: Optional[datetime] = None
+    base_path: str

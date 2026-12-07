@@ -20,6 +20,10 @@ class Settings:
     slow_read_enabled: bool = _env_bool("SLOW_READ_ENABLED", False)
     # 每个行组正文读取前的睡眠秒数
     slow_read_seconds: float = float(os.environ.get("SLOW_READ_SECONDS", "1.5"))
+    # 停机迁移卷后，运维记录的源卷底表 SHA-256（十六进制）。
+    # 启动核验/首笔查询或发布触发核验时作为期望值；也可改用卷内 sidecar
+    # （<root>/base/alarms.parquet.sha256）或 POST /admin/verify 提供。
+    base_expected_sha256: str = os.environ.get("BASE_EXPECTED_SHA256", "").strip().lower()
 
 
 settings = Settings()
